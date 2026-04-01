@@ -42,19 +42,35 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold">Dashboard</h1>
       </div>
 
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="p-6 border border-border rounded-lg">
+          <p className="text-sm text-muted-foreground mb-1">Total Income</p>
+          <p className="text-3xl font-bold text-green-500">$0.00</p>
+          <p className="text-xs text-muted-foreground mt-1">No transactions yet</p>
+        </div>
+        <div className="p-6 border border-border rounded-lg">
+          <p className="text-sm text-muted-foreground mb-1">Total Expenses</p>
+          <p className="text-3xl font-bold text-red-500">$0.00</p>
+          <p className="text-xs text-muted-foreground mt-1">No transactions yet</p>
+        </div>
+        <div className="p-6 border border-border rounded-lg">
+          <p className="text-sm text-muted-foreground mb-1">Net Balance</p>
+          <p className="text-3xl font-bold">$0.00</p>
+          <p className="text-xs text-muted-foreground mt-1">Income minus expenses</p>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 border border-border rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">AI Chat</h2>
+          <h2 className="text-xl font-semibold mb-2">AI Assistant</h2>
           <p className="text-muted-foreground mb-4">
-            Start a conversation with AI using the Vercel AI SDK
+            Ask AI for insights about your income and spending habits.
           </p>
           {(diagnosticsLoading || !isAiReady) ? (
-            <Button disabled={true}>
-              Go to Chat
-            </Button>
+            <Button disabled={true}>Ask AI</Button>
           ) : (
             <Button asChild>
-              <Link href="/chat">Go to Chat</Link>
+              <Link href="/chat">Ask AI</Link>
             </Button>
           )}
         </div>
@@ -62,9 +78,9 @@ export default function DashboardPage() {
         <div className="p-6 border border-border rounded-lg">
           <h2 className="text-xl font-semibold mb-2">Profile</h2>
           <p className="text-muted-foreground mb-4">
-            Manage your account settings and preferences
+            Signed in as {session.user.name}
           </p>
-          <div className="space-y-2">
+          <div className="space-y-2 text-sm">
             <p>
               <strong>Name:</strong> {session.user.name}
             </p>
